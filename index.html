@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BOT SNIPER 6 - SPOT SNIPER TERMINAL (LIVE)</title>
+<style>
+:root{--bg:#05070d;--panel:#0b101b;--panel-2:#101726;--line:#1e2b42;--text:#eef4ff;--muted:#8a9bb8;--cyan:#00f0ff;--pink:#ff2e93;--yellow:#ffd000;--green:#16ff8a;--red:#ff4757}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px;line-height:1.45;padding:12px}
+.app{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.topbar{background:var(--panel);border:1px solid var(--cyan);box-shadow:0 0 18px rgba(0,240,255,.1);border-radius:10px;padding:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.title-main{font-size:20px;font-weight:800;letter-spacing:.06em;color:var(--cyan);text-shadow:0 0 10px rgba(0,240,255,.35)}
+.title-sub{font-size:12px;color:var(--green);margin-top:3px}
+.badge-v6{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:800;color:#05070d;background:var(--green)}
+.stale-badge{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:800;color:var(--red);background:rgba(255,71,87,.15);border:1px solid var(--red)}
+.header-kpis{display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));gap:8px;flex:1 1 560px}
+@media(max-width:760px){.header-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.title-main{font-size:17px}}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+.kpi .k{font-size:10px;color:var(--muted);text-transform:uppercase}
+.kpi .v{font-size:14px;font-weight:700;margin-top:2px;color:var(--yellow)}
+.conn-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:11px}
+.conn-input{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:5px;padding:5px 8px;font-family:inherit;font-size:11px;min-width:165px}
+.conn-input:focus{outline:none;border-color:var(--cyan)}
+.btn{background:rgba(0,240,255,.12);border:1px solid var(--cyan);color:var(--cyan);border-radius:6px;padding:8px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.btn:hover:not(:disabled){background:rgba(0,240,255,.22)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-warn{background:rgba(255,71,87,.12);border:1px solid var(--red);color:var(--red);border-radius:6px;padding:8px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.btn-sm{background:rgba(0,240,255,.12);border:1px solid var(--cyan);color:var(--cyan);border-radius:5px;padding:4px 9px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.btn-save{background:rgba(22,255,138,.14);border:1px solid var(--green);color:var(--green);border-radius:5px;padding:4px 10px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.btn-save:hover:not(:disabled){background:rgba(22,255,138,.25)}
+.btn-act-red{background:rgba(255,71,87,.15);border:1px solid var(--red);color:var(--red);border-radius:4px;padding:3px 7px;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.btn-act-yellow{background:rgba(255,208,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:3px 7px;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.layout-top{display:grid;grid-template-columns:320px 1fr;gap:12px}
+@media(max-width:900px){.layout-top{grid-template-columns:1fr}}
+.mod-stack{display:flex;flex-direction:column;gap:8px}
+.mod-card{background:var(--panel);border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:10px 12px}
+.mod-cyan{border-left-color:var(--cyan)}.mod-pink{border-left-color:var(--pink)}.mod-yellow{border-left-color:var(--yellow)}.mod-green{border-left-color:var(--green)}
+.mod-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px;margin-bottom:4px;gap:6px}
+.mod-cyan .mod-head{color:var(--cyan)}.mod-pink .mod-head{color:var(--pink)}.mod-yellow .mod-head{color:var(--yellow)}.mod-green .mod-head{color:var(--green)}
+.mod-body{font-size:11px;color:var(--text)}
+.mod-actions{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.sniper-drawer{margin-top:8px;padding:8px;background:#04060a;border:1px solid var(--line);border-radius:6px;display:none;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto}
+.sniper-drawer.open{display:flex}
+.id-row{display:grid;grid-template-columns:56px 1fr;gap:6px;align-items:center;font-size:11px}
+.id-tag{color:var(--yellow);font-weight:700}
+.id-input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:4px;padding:4px 6px;font-family:inherit;font-size:11px}
+.id-input:focus{outline:none;border-color:var(--cyan)}
+.locked-badge{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.right-stack{display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.panel-title{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--pink);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.trading-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:820px){.trading-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.trading-grid{grid-template-columns:1fr}}
+.trade-field{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+.trade-field label{font-size:10px;color:var(--muted);text-transform:uppercase;display:block}
+.trade-field input,.trade-field select{width:100%;margin-top:4px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:5px;padding:6px 8px;font-family:inherit;font-size:12px;font-weight:700}
+.trade-field input:focus,.trade-field select:focus{outline:none;border-color:var(--cyan)}
+.sl-row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.toggle-btn{border-radius:6px;padding:7px 14px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;border:1px solid var(--line)}
+.toggle-on{background:rgba(22,255,138,.18);border-color:var(--green);color:var(--green)}
+.toggle-off{background:rgba(255,71,87,.15);border-color:var(--red);color:var(--red)}
+.reward-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.reward-grid{grid-template-columns:1fr}}
+.reward-box{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 10px}
+.reward-box .rk{font-size:10px;color:var(--muted);text-transform:uppercase}
+.reward-box .rv{font-size:14px;font-weight:800;color:var(--green);margin-top:3px}
+.reward-box .rsub{font-size:11px;color:var(--cyan);margin-top:2px}
+.stat-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+@media(max-width:760px){.stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.charts-grid{grid-template-columns:1fr}}
+canvas.chart-canvas{width:100%;height:190px;background:#04060a;border:1px solid var(--line);border-radius:8px;display:block}
+canvas.spider-canvas{width:100%;height:260px;background:#04060a;border:1px solid var(--line);border-radius:8px;display:block}
+.cex-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:1100px){.cex-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.cex-grid{grid-template-columns:1fr}}
+.cex-card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--cyan);border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.cex-header{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:800;font-size:12px;color:var(--cyan);border-bottom:1px solid var(--line);padding-bottom:6px;white-space:nowrap}
+.cex-name-wrap{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.cex-name{color:var(--cyan);font-weight:800;font-size:12px}
+.cex-pl-inline{font-size:11px;font-weight:800;white-space:nowrap}
+.pl-pos{color:var(--green)}.pl-neg{color:var(--red)}
+.cex-free{font-size:10px;color:var(--green);white-space:nowrap}
+.api-box{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 8px;display:flex;flex-direction:column;gap:5px}
+.api-box label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.api-input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:4px;padding:5px 6px;font-family:inherit;font-size:11px}
+.api-input:focus{outline:none;border-color:var(--cyan)}
+.api-row{display:flex;gap:5px;align-items:center}
+.api-toggle{flex:1;border-radius:5px;padding:6px 8px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;border:1px solid var(--line)}
+.api-toggle.on{background:rgba(22,255,138,.18);border-color:var(--green);color:var(--green)}
+.api-toggle.off{background:rgba(255,71,87,.15);border-color:var(--red);color:var(--red)}
+.api-status{font-size:10px;font-weight:700;text-align:center}
+.api-status.ok{color:var(--green)}.api-status.no{color:var(--muted)}
+.api-save{width:100%;background:rgba(0,240,255,.12);border:1px solid var(--cyan);color:var(--cyan);border-radius:5px;padding:5px 8px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.slot-item{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-size:11px}
+.slot-failed{border-color:var(--red)}
+.slot-waiting{color:var(--yellow);font-weight:700;padding:8px 8px}
+.slot-top{display:flex;justify-content:space-between;font-weight:800;color:var(--yellow);margin-bottom:3px}
+.hold-row{margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10px}
+.slot-btn-row{margin-top:6px;display:flex;gap:5px;flex-wrap:wrap}
+.hold-badge{color:var(--cyan);font-weight:800}.fail-badge{color:var(--red);font-weight:800}.hold-dur{color:var(--green);font-weight:700}
+.live-price{font-size:12px;font-weight:800;color:var(--green);margin-top:3px}
+.live-pnl{font-size:11px;font-weight:800}
+.blunder-box{margin-top:6px;padding:6px 8px;background:#04060a;border:1px solid var(--line);border-radius:6px;font-size:10px}
+.blunder-ok{color:var(--green);font-weight:800}.blunder-no{color:var(--muted);font-weight:700}
+.blunder-btn{margin-top:5px;width:100%;background:rgba(255,46,147,.12);border:1px solid var(--pink);color:var(--pink);border-radius:5px;padding:5px 8px;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.blunder-detail{display:none;margin-top:5px;padding:6px;background:var(--panel);border:1px dashed var(--line);border-radius:5px;font-size:10px;word-break:break-all}
+.blunder-detail.open{display:block}
+.table-wrap{overflow-x:auto;overflow-y:auto;max-height:300px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#04060a;border:1px solid var(--line);border-radius:8px}
+table.hist-table{width:100%;border-collapse:collapse;font-size:11px;min-width:560px}
+table.hist-table th{position:sticky;top:0;z-index:1;color:var(--cyan);background:var(--panel-2);font-weight:800}
+table.hist-table th,table.hist-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.pnl-pos{color:var(--green);font-weight:700}.pnl-neg{color:var(--red);font-weight:700}
+.log-stream{background:#04060a;border:1px solid var(--line);border-radius:8px;padding:10px;height:210px;overflow-y:auto;font-size:11px;white-space:pre-wrap;word-break:break-word}
+.log-row{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.03)}
+.log-ex{color:var(--pink);font-weight:700;margin-right:4px}
+.muted{color:var(--muted)}
+.toast{position:fixed;right:14px;bottom:14px;z-index:9999;background:#0b101b;border:1px solid var(--green);color:var(--text);border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:340px;display:none}
+.toast.show{display:block}
+.toast.err{border-color:var(--red)}
+.ca-note{margin-top:6px;padding:6px 8px;background:#04060a;border:1px dashed var(--line);border-radius:5px;font-size:10px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<div class="app" id="appRoot">
+<header class="topbar">
+<div>
+<div class="title-main">BOT SNIPER 6 <span style="font-size:12px;color:var(--green)">• SPOT SNIPER TERMINAL (LIVE)</span></div>
+<div class="title-sub" id="statusSub">Menghubungkan...</div>
+<div><span class="badge-v6">LIVE FULL FINAL V2</span> <span class="stale-badge" id="staleBadge" style="display:none;"></span></div>
+</div>
+<div class="header-kpis">
+<div class="kpi"><div class="k">SALDO USDT TERSEDIA</div><div class="v" id="kpiFreeUsdt">0.00 USDT</div></div>
+<div class="kpi"><div class="k">SLOT AKTIF</div><div class="v" id="kpiActiveSlots">0 / 10</div></div>
+<div class="kpi"><div class="k">TOTAL PEMBELIAN</div><div class="v" id="kpiTotalBuys">0</div></div>
+<div class="kpi"><div class="k">TOTAL TAHAN</div><div class="v" id="kpiTotalHold">0</div></div>
+<div class="kpi"><div class="k">KECEPATAN RATA-RATA</div><div class="v" id="kpiAvgSpeed">-</div></div>
+</div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+<button class="toggle-btn toggle-off" id="btnLiveOrderToggle" type="button">ORDER LIVE: GUARD</button>
+<button class="btn-warn" id="btnResetBought" type="button">RESET PEMBELIAN</button>
+<button class="btn" id="btnSound" type="button">SUARA: AKTIF</button>
+<button class="btn" id="btnRefresh" type="button">PERBARUI LANGSUNG</button>
+</div>
+</header>
+
+<div class="conn-bar">
+<span class="muted">SERVER IP:PORT</span>
+<input type="text" class="conn-input" id="serverHostInput" placeholder="http://127.0.0.1:8080" autocomplete="off" />
+<span class="muted">API TOKEN</span>
+<input type="password" class="conn-input" id="apiTokenInput" placeholder="x-api-token (opsional)" autocomplete="off" />
+<button class="btn-sm" id="btnSaveConn" type="button">SIMPAN KONEKSI</button>
+<span class="muted">MIN SALDO UJI COBA (USDT)</span>
+<input type="number" class="conn-input" id="minTrialUsdtInput" value="5" min="0" step="1" style="min-width:85px" autocomplete="off" />
+<button class="btn-save" id="btnSaveTrialGuard" type="button">SIMPAN GUARD</button>
+<span class="muted" style="font-size:10px">Keamanan: API Key di <code>config.json</code> tersimpan plaintext di VPS; rotasi token akan memperbarui <code>.env</code>.</span>
+</div>
+
+<section class="panel" style="border-color:var(--yellow)">
+<div class="panel-title"><span>PENGATURAN ORDER / TP / SL</span><span class="muted" id="tradingSavedLabel">Belum disimpan</span></div>
+<div class="trading-grid">
+<div class="trade-field"><label>Modal per Slot (USDT)</label><input type="number" id="inpOrder" value="5" min="1" step="1" autocomplete="off" /></div>
+<div class="trade-field"><label>TP1 % — Jual %</label><input type="number" id="inpTp1" value="10" step="1" autocomplete="off" /><input type="number" id="inpTp1Sell" value="50" min="0" max="100" step="1" style="margin-top:5px" autocomplete="off" /></div>
+<div class="trade-field"><label>TP2 % — Jual % sisa</label><input type="number" id="inpTp2" value="20" step="1" autocomplete="off" /><input type="number" id="inpTp2Sell" value="50" min="0" max="100" step="1" style="margin-top:5px" autocomplete="off" /></div>
+<div class="trade-field"><label>TP3 % — Jual % sisa</label><input type="number" id="inpTp3" value="50" step="1" autocomplete="off" /><input type="number" id="inpTp3Sell" value="100" min="0" max="100" step="1" style="margin-top:5px" autocomplete="off" /></div>
+</div>
+<div class="sl-row">
+<button class="toggle-btn toggle-on" id="btnSlToggle" type="button">SL: AKTIF</button>
+<label class="muted" style="font-size:11px">SL %</label>
+<input type="number" id="inpSlPct" value="-10" step="1" style="width:110px;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:5px;padding:6px 8px;font-family:inherit;font-size:13px;font-weight:700" autocomplete="off" />
+<button class="btn-save" id="btnSaveTrading" type="button">SIMPAN ORDER / TP / SL</button>
+<span class="muted" id="tradingCurrent" style="font-size:11px"></span>
+</div>
+</section>
+
+<div class="layout-top">
+<aside class="mod-stack">
+<div class="mod-card mod-cyan"><div class="mod-head"><span>PEMANTAUAN SPOT</span><span>5s LIVE</span></div><div class="mod-body">AKTIF</div><div class="mod-actions"><span class="muted">OTOMATIS AKTIF</span><span class="locked-badge">TERKUNCI</span></div></div>
+<div class="mod-card mod-pink"><div class="mod-head"><span>PERLINDUNGAN POOL</span><span>700ms</span></div><div class="mod-body">AKTIF</div><div class="mod-actions"><span class="muted">OTOMATIS AKTIF</span><span class="locked-badge">TERKUNCI</span></div></div>
+
+<div class="mod-card mod-yellow">
+<div class="mod-head"><span>PEMINDAI CA &amp; MANUAL CA</span><span id="caAutoLabel">AUTO SCAN: OFF</span></div>
+<div class="mod-actions" style="margin-top:4px;padding-top:4px;border-top:none">
+<button class="btn-sm" id="btnCaAutoOn" type="button">AUTO SCAN: ON</button>
+<button class="btn-warn" id="btnCaAutoOff" type="button" style="padding:4px 9px;font-size:11px">AUTO SCAN: OFF</button>
+</div>
+<div style="display:flex;gap:5px;margin-top:8px">
+<input type="text" class="id-input" id="inpCaManual" placeholder="SYMBOL:ADDRESS" autocomplete="off" />
+<button class="btn-save" id="btnAddCaManual" type="button" style="white-space:nowrap">TAMBAH CA</button>
+</div>
+<div class="mod-actions">
+<span class="muted" id="caCountLabel">CA IDs: 0</span>
+<div style="display:flex;gap:5px;"><button class="btn-sm" id="btnToggleCaIds" type="button">ID</button><button class="btn-save" id="btnSaveCaIds" type="button">SIMPAN</button></div>
+</div>
+<div class="sniper-drawer" id="caDrawer"></div>
+<div class="ca-note">Wajib format <b>SYMBOL:ADDRESS</b> (contoh <code>PEPE:0x...</code> atau <code>SOL:DezX...</code>). Klik aset di slot bursa untuk melihat grafik aset tersebut.</div>
+</div>
+
+<div class="mod-card mod-green">
+<div class="mod-head"><span>WALLET DEV / JARING</span><span>100 ID</span></div>
+<div class="mod-body">Format: <code>WALLET:TOKEN:PCT</code></div>
+<div class="mod-actions">
+<button class="btn-sm" id="btnToggleDevFilter" type="button">DEV FILTER: OFF</button>
+<div style="display:flex;gap:5px;"><button class="btn-sm" id="btnToggleDevIds" type="button">ID</button><button class="btn-save" id="btnSaveDevIds" type="button">SIMPAN</button></div>
+</div>
+<div class="muted" id="devCountLabel" style="margin-top:5px;font-size:10px;">DEV IDs: 0/100</div>
+<div class="sniper-drawer" id="devDrawer"></div>
+</div>
+
+<div class="mod-card mod-cyan"><div class="mod-head"><span>MODE: TAHAN + SL</span><span>TAHAN / SL</span></div><div class="mod-body">TAHAN</div><div class="mod-actions"><span class="muted">OTOMATIS AKTIF</span><span class="locked-badge">BOT SNIPER 6</span></div></div>
+</aside>
+
+<div class="right-stack">
+<section class="panel"><div class="panel-title"><span>REWARD PERDAGANGAN</span><span class="muted" id="rewardAlarmStatus">NOTIFIKASI SUARA: AKTIF</span></div><div class="reward-grid"><div class="reward-box"><div class="rk">Total Reward</div><div class="rv" id="rewardTotal">0.00 USDT</div><div class="rsub">Akumulasi TP</div></div><div class="reward-box"><div class="rk">Reward Hari Ini</div><div class="rv" id="rewardToday">+0.00 USDT</div><div class="rsub">Hari ini</div></div><div class="reward-box"><div class="rk">Reward Terakhir</div><div class="rv" id="rewardLast">+0.00 USDT</div><div class="rsub" id="rewardLastPair">Pair: -</div></div></div></section>
+
+<section class="panel" style="border-color:var(--pink)">
+<div class="panel-title"><span>JARING LABA-LABA — EKSPOSED WALLET DEV</span><span class="muted" id="spiderSummaryLabel">Menunggu konfigurasi jaring</span></div>
+
+<div class="trading-grid" style="margin-bottom:8px">
+<div class="trade-field"><label>Token</label><input type="text" id="inpSpiderToken" value="PEPE" autocomplete="off" /></div>
+<div class="trade-field"><label>Total Pegangan Dev %</label><input type="number" id="inpSpiderDevPct" value="10" min="0" max="100" step="0.1" autocomplete="off" /></div>
+<div class="trade-field">
+<label>Jumlah Wallet (1-100)</label>
+<input type="number" id="inpSpiderWalletCount" value="100" min="1" max="100" step="1" autocomplete="off" />
+<div style="display:flex;gap:5px;margin-top:5px">
+<button class="btn-sm" id="btnPreset50Wallets" type="button" style="flex:1">50 Wallet</button>
+<button class="btn-sm" id="btnPreset100Wallets" type="button" style="flex:1">100 Wallet</button>
+</div>
+</div>
+<div class="trade-field"><label>Total Token</label><input type="number" id="inpSpiderTotalToken" value="1000000" min="1" step="1" autocomplete="off" /></div>
+</div>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:8px">
+<div class="trade-field" style="flex:1 1 150px">
+<label>Mode Bagi</label>
+<select id="selSpiderMode">
+<option value="rata">Rata</option>
+<option value="acak">Acak</option>
+<option value="paus">1 Paus</option>
+</select>
+</div>
+<div class="trade-field" style="flex:1 1 120px"><label>Batas Peringatan %</label><input type="number" id="inpBlunderWarn" value="12" min="0" max="100" step="0.5" /></div>
+<div class="trade-field" style="flex:1 1 120px"><label>Batas Maksimum %</label><input type="number" id="inpBlunderMax" value="20" min="1" max="100" step="0.5" /></div>
+<button class="btn-save" id="btnApplySpider" type="button">TERAPKAN SETTING</button>
+<button class="btn-warn" id="btnResetWalletSell" type="button">RESET JUAL</button>
+</div>
+
+<div class="stat-strip">
+<div class="reward-box"><div class="rk">Total Wallet</div><div class="rv" id="statSpiderWallets">100</div><div class="rsub" id="statSpiderMode">Mode: Rata</div></div>
+<div class="reward-box"><div class="rk">Total Token</div><div class="rv" id="statSpiderTokens">1.000.000</div><div class="rsub" id="statSpiderTokenSym">Token Tersisa • Total: 1.000.000</div></div>
+<div class="reward-box"><div class="rk">Rata-rata / Wallet</div><div class="rv" id="statSpiderAvg">0.1000%</div><div class="rsub">Porsi aktif per dompet</div></div>
+<div class="reward-box"><div class="rk">Total Dev &amp; Status</div><div class="rv" id="statSpiderDev">10.0%</div><div class="rsub" id="statSpiderStatus">SEHAT</div></div>
+</div>
+
+<canvas class="spider-canvas" id="spiderCanvas" width="980" height="290"></canvas>
+
+<div id="blunderDetailBox" style="display:none;margin-top:8px;padding:10px;background:#04060a;border:1px solid var(--cyan);border-radius:6px;font-size:11px">
+<div id="nodeDetailHeader" style="margin-bottom:6px"></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<label style="flex:1 1 200px">Persentase Jual dari Porsi Awal: <strong id="nodeSellPctLabel">0.00%</strong>
+<input type="range" id="rngNodeSell" min="0" max="100" step="0.01" value="0" style="width:100%;margin-top:4px" />
+</label>
+<button class="btn-act-red" id="btnNodeSellAll" type="button">JUAL HABIS</button>
+<button class="btn-sm" id="btnNodeRestore" type="button">KEMBALIKAN</button>
+<button class="btn-save" id="btnNodeSaveSell" type="button">SIMPAN JUAL</button>
+</div>
+</div>
+<div class="muted" style="font-size:10px;margin-top:6px">Klik titik wallet pada jaring untuk mengatur penjualan per-wallet (persentase awal vs persentase tersisa).</div>
+</section>
+
+<section class="charts-grid">
+<div class="panel">
+<div class="panel-title"><span>GRAFIK HARGA — ASET TERPILIH</span><span class="muted" id="candleSymbolLabel">Belum ada aset dipilih</span></div>
+<div id="candleEmptyMsg" style="display:none;padding:12px;margin-bottom:8px;background:#04060a;border:1px dashed var(--line);border-radius:6px;color:var(--muted);font-size:11px">No candle data untuk aset ini</div>
+<canvas class="chart-canvas" id="candleCanvas" width="560" height="190"></canvas>
+</div>
+<div class="panel">
+<div class="panel-title"><span>GRAFIK UNTUNG / RUGI</span><span class="muted" id="pnlLatestLabel">+0.00 USDT</span></div>
+<canvas class="chart-canvas" id="pnlCanvas" width="560" height="190"></canvas>
+</div>
+</section>
+</div>
+</div>
+
+<section class="panel"><div class="panel-title"><span>MATRIKS SLOT 5 BURSA — BOT SNIPER 6</span><span class="muted" id="sourceModeBadge">Menunggu /api/state</span></div><div class="cex-grid" id="cexGrid"></div></section>
+
+<section class="panel"><div class="panel-title"><span>RIWAYAT PERDAGANGAN</span></div><div class="table-wrap"><table class="hist-table"><thead><tr><th>Tipe</th><th>Pair</th><th>Harga Beli</th><th>Jual / Tahan</th><th>Untung / Rugi</th></tr></thead><tbody id="historyBody"></tbody></table></div></section>
+<section class="panel"><div class="panel-title"><span>LOG AKTIVITAS SISTEM</span><span class="muted">HANYA BACA</span></div><div class="log-stream" id="logStream"></div></section>
+</div>
+<div class="toast" id="toastBox"></div>
+
+<script>
+(function(){
+"use strict";
+const FIXED_EXCHANGES=["BINANCE","OKX","BYBIT","MEXC","BINGX"];
+const DEV_ID_LIMIT=100;
+const LS_SERVER_KEY="sniper6_server_url";
+const LS_TOKEN_KEY="sniper6_api_token";
+
+function getDefaultServerBase(){
+  const proto=(window.location.protocol==="https:")?"https:":"http:";
+  const host=window.location.hostname||"127.0.0.1";
+  return proto+"//"+host+":8080";
+}
+
+// JANGAN DIUBAH: cleanApiToken()
+function cleanApiToken(raw){
+  return String(raw||"").replace(/[^A-Za-z0-9\-]/g,"");
+}
+
+function normalizeServerUrl(raw){
+  const t=String(raw||"").trim().replace(/\/+$/,"");
+  if(!t) return getDefaultServerBase();
+  if(/^https?:\/\//i.test(t)) return t;
+  return "http://"+t;
+}
+
+let serverBase=normalizeServerUrl(localStorage.getItem(LS_SERVER_KEY)||getDefaultServerBase());
+let apiToken=cleanApiToken(localStorage.getItem(LS_TOKEN_KEY)||"");
+
+const EMPTY_STATE={
+  ok:true,
+  mode:"LIVE",
+  liveTradingEnabled:false,
+  minTrialUsdt:5,
+  header:{freeUsdtTotal:0,activeSlots:0,maxSlots:10,totalBuys:0,totalHold:0,avgSpeedSec:null,pnlTotal:0,uptime:"0j 00m"},
+  reward:{total:0,today:0,last:0,lastPair:"-"},
+  trading:{orderAmountUSDT:5,tp1Pct:10,tp1SellPct:50,tp2Pct:20,tp2SellPct:50,tp3Pct:50,tp3SellPct:100,slEnabled:true,slPct:-10},
+  blunderSpider:{
+    token:"PEPE",
+    configuredDevPct:10,
+    totalDevPct:10,
+    devHoldingPct:10,
+    blunderHoldingPct:10,
+    walletCount:100,
+    totalToken:1000000,
+    currentTokenSum:1000000,
+    avgPctPerWallet:0.1,
+    mode:"rata",
+    warningPct:12,
+    dangerPct:20,
+    manualPct:null,
+    devFilterEnabled:false,
+    splits:[]
+  },
+  caAutoEnabled:false,
+  caIds:[],
+  devIds:Array.from({length:DEV_ID_LIMIT},function(){return ""}),
+  prices:[],
+  exchanges:FIXED_EXCHANGES.map(function(name){
+    return {name:name,freeUsdt:0,totalPnl:0,uptime:"0j 00m",enabled:false,hasApiKey:false,slots:[{empty:true,status:"MEMINDAI",tpGagal:false},{empty:true,status:"MEMINDAI",tpGagal:false}]};
+  }),
+  candleSymbol:"",
+  candles:[],
+  pnlHistory:[0],
+  history:[],
+  logs:[]
+};
+
+const btnRefresh=document.getElementById("btnRefresh");
+const btnSound=document.getElementById("btnSound");
+const btnResetBought=document.getElementById("btnResetBought");
+const btnLiveOrderToggle=document.getElementById("btnLiveOrderToggle");
+const btnSaveTrialGuard=document.getElementById("btnSaveTrialGuard");
+const btnToggleCaIds=document.getElementById("btnToggleCaIds");
+const btnSaveCaIds=document.getElementById("btnSaveCaIds");
+const btnToggleDevIds=document.getElementById("btnToggleDevIds");
+const btnSaveDevIds=document.getElementById("btnSaveDevIds");
+const btnToggleDevFilter=document.getElementById("btnToggleDevFilter");
+const btnSaveConn=document.getElementById("btnSaveConn");
+const serverHostInput=document.getElementById("serverHostInput");
+const apiTokenInput=document.getElementById("apiTokenInput");
+const minTrialUsdtInput=document.getElementById("minTrialUsdtInput");
+const caDrawer=document.getElementById("caDrawer");
+const devDrawer=document.getElementById("devDrawer");
+const cexGrid=document.getElementById("cexGrid");
+
+serverHostInput.value=serverBase;
+apiTokenInput.value=apiToken;
+
+let isFetching=false,lastSyncClock="-",failedFetchesStreak=0,tokenUnauthorized=false,soundEnabled=true,audioCtx=null,backendReachable=false,lastFetchError="";
+let prevTotalBuys=null,prevRewardTotalNum=null,candleSeries=[],pnlSeries=[],currentState=cloneData(EMPTY_STATE);
+let caDrawerOpen=false,devDrawerOpen=false,caIsDirty=false,devIsDirty=false,devFilterState=false,savedCaIds=[],savedDevIds=Array.from({length:DEV_ID_LIMIT},function(){return ""});
+let spiderData={token:"PEPE",configuredDevPct:10,totalDevPct:10,devHoldingPct:10,blunderHoldingPct:10,walletCount:100,totalToken:1000000,currentTokenSum:1000000,avgPctPerWallet:0.1,mode:"rata",splits:[]};
+let spiderTick=0,selectedSpiderIdx=-1,spiderWarningPct=12,spiderDangerPct=20,spiderDirty=false;
+let tradingState={orderAmountUSDT:5,tp1Pct:10,tp1SellPct:50,tp2Pct:20,tp2SellPct:50,tp3Pct:50,tp3SellPct:100,slEnabled:true,slPct:-10};
+let slEnabledState=true,tradingDirty=false,liveTradingEnabledState=false,trialGuardDirty=false;
+let apiDraft={}; for(const ex of FIXED_EXCHANGES) apiDraft[ex]={key:"",secret:"",passphrase:""};
+let openBlunderIds=new Set();
+
+function showToast(msg,isErr){
+  const t=document.getElementById("toastBox");
+  if(!t) return;
+  t.textContent=msg;
+  t.className="toast show"+(isErr?" err":"");
+  clearTimeout(t._h);
+  t._h=setTimeout(function(){t.className="toast"},3000);
+}
+function cloneData(o){return JSON.parse(JSON.stringify(o))}
+function unlockAudio(){if(!soundEnabled)return;try{if(!audioCtx){const Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx)audioCtx=new Ctx()}if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume()}catch(e){}}
+function playTing(freq){if(!soundEnabled)return;try{unlockAudio();if(!audioCtx)return;const f=freq||1318.5;const now=audioCtx.currentTime;const osc=audioCtx.createOscillator();const gain=audioCtx.createGain();osc.type="sine";osc.frequency.setValueAtTime(f,now);osc.frequency.exponentialRampToValueAtTime(f*1.18,now+0.08);gain.gain.setValueAtTime(0.001,now);gain.gain.linearRampToValueAtTime(0.18,now+0.015);gain.gain.exponentialRampToValueAtTime(0.0008,now+0.42);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+0.44)}catch(e){}}
+
+btnSaveConn.addEventListener("click",function(){
+  serverBase=normalizeServerUrl(serverHostInput.value);
+  serverHostInput.value=serverBase;
+  apiToken=cleanApiToken(apiTokenInput.value);
+  apiTokenInput.value=apiToken;
+  try{localStorage.setItem(LS_SERVER_KEY,serverBase);localStorage.setItem(LS_TOKEN_KEY,apiToken)}catch(e){}
+  failedFetchesStreak=0;
+  tokenUnauthorized=false;
+  fetchState();
+});
+
+minTrialUsdtInput.addEventListener("input",function(){trialGuardDirty=true});
+btnSaveTrialGuard.addEventListener("click",async function(){
+  const val=Number(minTrialUsdtInput.value);
+  if(!Number.isFinite(val)||val<0){showToast("Batas minimal saldo harus >= 0",true);return}
+  try{
+    await postConfigToServer({minTrialUsdt:val});
+    trialGuardDirty=false;
+    playTing(1318.5);
+    showToast("Guard saldo minimal disimpan: "+val+" USDT");
+    await fetchState();
+  }catch(e){showToast("Gagal simpan guard: "+e.message,true)}
+});
+
+btnLiveOrderToggle.addEventListener("click",async function(){
+  const next=!liveTradingEnabledState;
+  if(next && !confirm("Aktifkan ORDER LIVE ke exchange asli dengan saldo nyata?")) return;
+  try{
+    await postConfigToServer({liveTradingEnabled:next});
+    liveTradingEnabledState=next;
+    btnLiveOrderToggle.textContent=next?"ORDER LIVE: AKTIF":"ORDER LIVE: GUARD";
+    btnLiveOrderToggle.className="toggle-btn "+(next?"toggle-on":"toggle-off");
+    showToast(next?"ORDER LIVE ke bursa diaktifkan":"ORDER LIVE dimatikan (mode guard)");
+    await fetchState();
+  }catch(e){showToast("Gagal ubah Order Live: "+e.message,true)}
+});
+
+btnSound.addEventListener("click",function(){
+  soundEnabled=!soundEnabled;
+  btnSound.textContent=soundEnabled?"SUARA: AKTIF":"SUARA: NONAKTIF";
+  document.getElementById("rewardAlarmStatus").textContent=soundEnabled?"NOTIFIKASI SUARA: AKTIF":"NOTIFIKASI SUARA: NONAKTIF";
+  if(soundEnabled)playTing(1318.5);
+});
+document.addEventListener("pointerdown",unlockAudio,{once:true});
+
+function escapeHtml(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function fmtNum(v,d){if(typeof v!=="number"||!Number.isFinite(v))return "-";return v.toFixed(d==null?2:d)}
+function fmtSignedPl(v){const n=parseNum(v);if(n===null)return{text:"+0.00",cls:"pl-pos"};return{text:(n>=0?"+":"")+n.toFixed(2),cls:n>=0?"pl-pos":"pl-neg"}}
+function parseNum(v){if(typeof v==="number")return Number.isFinite(v)?v:null;if(typeof v==="string"){const c=v.replace(/[^0-9.\-]+/g,"");if(!c)return null;const n=Number(c);return Number.isFinite(n)?n:null}return null}
+
+function isValidCaFormat(e){
+  const s=String(e||"").trim();
+  const colonIdx=s.indexOf(":");
+  if(colonIdx<=0)return false;
+  const sym=s.slice(0,colonIdx).trim();
+  const addr=s.slice(colonIdx+1).trim();
+  if(!sym||!addr)return false;
+  return /^0x[a-fA-F0-9]{40}$/.test(addr)||/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr);
+}
+
+function isValidDevFormat(e){
+  const s=String(e||"").trim();
+  if(!s)return true;
+  const p=s.split(":");
+  if(p.length<3)return false;
+  const pct=Number(p.slice(2).join(":").trim());
+  return p[0].trim().length>=4&&p[1].trim().length>=1&&Number.isFinite(pct)&&pct>=0&&pct<=100;
+}
+
+async function postConfigToServer(payload){
+  const headers={"Content-Type":"application/json"};
+  if(apiToken)headers["x-api-token"]=apiToken;
+  const res=await fetch(serverBase+"/api/config",{method:"POST",headers:headers,body:JSON.stringify(payload)});
+  const data=await res.json().catch(function(){return {}});
+  if(!res.ok||data.ok===false)throw new Error(data.error||("HTTP "+res.status));
+  return data;
+}
+
+const TRADING_INPUT_IDS=["inpOrder","inpTp1","inpTp1Sell","inpTp2","inpTp2Sell","inpTp3","inpTp3Sell","inpSlPct"];
+TRADING_INPUT_IDS.forEach(function(id){const el=document.getElementById(id);if(el)el.addEventListener("input",function(){tradingDirty=true})});
+function syncTradingUI(t,force){
+  if(!t)return;
+  const next={
+    orderAmountUSDT:t.orderAmountUSDT!=null?t.orderAmountUSDT:tradingState.orderAmountUSDT,
+    tp1Pct:t.tp1Pct!=null?t.tp1Pct:tradingState.tp1Pct,
+    tp1SellPct:t.tp1SellPct!=null?t.tp1SellPct:tradingState.tp1SellPct,
+    tp2Pct:t.tp2Pct!=null?t.tp2Pct:tradingState.tp2Pct,
+    tp2SellPct:t.tp2SellPct!=null?t.tp2SellPct:tradingState.tp2SellPct,
+    tp3Pct:t.tp3Pct!=null?t.tp3Pct:tradingState.tp3Pct,
+    tp3SellPct:t.tp3SellPct!=null?t.tp3SellPct:tradingState.tp3SellPct,
+    slEnabled:typeof t.slEnabled==="boolean"?t.slEnabled:tradingState.slEnabled,
+    slPct:t.slPct!=null?t.slPct:tradingState.slPct
+  };
+  tradingState=next; slEnabledState=Boolean(next.slEnabled);
+  const activeId=document.activeElement?document.activeElement.id:"";
+  const isTypingTrading=TRADING_INPUT_IDS.indexOf(activeId)!==-1;
+  if(!force&&(tradingDirty||isTypingTrading)){
+    document.getElementById("tradingCurrent").textContent="Aktif: Modal "+tradingState.orderAmountUSDT+" USDT • TP "+tradingState.tp1Pct+"% / "+tradingState.tp2Pct+"% / "+tradingState.tp3Pct+"% • SL "+(slEnabledState?tradingState.slPct+"%":"NONAKTIF");
+    return;
+  }
+  document.getElementById("inpOrder").value=next.orderAmountUSDT;
+  document.getElementById("inpTp1").value=next.tp1Pct; document.getElementById("inpTp1Sell").value=next.tp1SellPct;
+  document.getElementById("inpTp2").value=next.tp2Pct; document.getElementById("inpTp2Sell").value=next.tp2SellPct;
+  document.getElementById("inpTp3").value=next.tp3Pct; document.getElementById("inpTp3Sell").value=next.tp3SellPct;
+  document.getElementById("inpSlPct").value=next.slPct;
+  const btn=document.getElementById("btnSlToggle");
+  btn.textContent=slEnabledState?"SL: AKTIF":"SL: NONAKTIF";
+  btn.className="toggle-btn "+(slEnabledState?"toggle-on":"toggle-off");
+  document.getElementById("tradingCurrent").textContent="Aktif: Modal "+tradingState.orderAmountUSDT+" USDT • TP "+tradingState.tp1Pct+"% / "+tradingState.tp2Pct+"% / "+tradingState.tp3Pct+"% • SL "+(slEnabledState?tradingState.slPct+"%":"NONAKTIF");
+  tradingDirty=false;
+}
+document.getElementById("btnSlToggle").addEventListener("click",function(){
+  slEnabledState=!slEnabledState; tradingDirty=true;
+  const btn=document.getElementById("btnSlToggle");
+  btn.textContent=slEnabledState?"SL: AKTIF":"SL: NONAKTIF";
+  btn.className="toggle-btn "+(slEnabledState?"toggle-on":"toggle-off");
+});
+document.getElementById("btnSaveTrading").addEventListener("click",async function(){
+  const _orderRaw=document.getElementById("inpOrder").value;
+  const _orderNum=Number(_orderRaw);
+  if(_orderRaw===""||!Number.isFinite(_orderNum)||_orderNum<1){
+    showToast("Modal per Slot harus >= 1 USDT.",true);
+    document.getElementById("inpOrder").focus();
+    return;
+  }
+  const payload={trading:{
+    orderAmountUSDT:_orderNum,
+    tp1Pct:Number(document.getElementById("inpTp1").value),
+    tp1SellPct:Number(document.getElementById("inpTp1Sell").value),
+    tp2Pct:Number(document.getElementById("inpTp2").value),
+    tp2SellPct:Number(document.getElementById("inpTp2Sell").value),
+    tp3Pct:Number(document.getElementById("inpTp3").value),
+    tp3SellPct:Number(document.getElementById("inpTp3Sell").value),
+    slEnabled:slEnabledState,
+    slPct:Number(document.getElementById("inpSlPct").value)
+  }};
+  try{
+    await postConfigToServer(payload);
+    tradingDirty=false;
+    syncTradingUI(payload.trading,true);
+    document.getElementById("tradingSavedLabel").textContent="Tersimpan • "+new Date().toLocaleTimeString("en-GB",{hour12:false});
+    playTing(1318.5);
+    await fetchState();
+  }catch(e){showToast("Gagal simpan Trading: "+e.message,true)}
+});
+
+let apiFocusState=null;
+function saveApiDraftFromDOM(){
+  apiFocusState=null;
+  const ae=document.activeElement;
+  if(ae&&ae.id&&(ae.id.indexOf("apiKey-")===0||ae.id.indexOf("apiSecret-")===0||ae.id.indexOf("apiPass-")===0)){
+    try{apiFocusState={id:ae.id,start:ae.selectionStart,end:ae.selectionEnd}}catch(e){apiFocusState={id:ae.id,start:null,end:null}}
+  }
+  for(const ex of FIXED_EXCHANGES){
+    const k=document.getElementById("apiKey-"+ex); if(k) apiDraft[ex].key=k.value;
+    const s=document.getElementById("apiSecret-"+ex); if(s) apiDraft[ex].secret=s.value;
+    const pp=document.getElementById("apiPass-"+ex); if(pp) apiDraft[ex].passphrase=pp.value;
+  }
+}
+function restoreApiDraftToDOM(){
+  for(const ex of FIXED_EXCHANGES){
+    const k=document.getElementById("apiKey-"+ex); if(k) k.value=apiDraft[ex].key||"";
+    const s=document.getElementById("apiSecret-"+ex); if(s) s.value=apiDraft[ex].secret||"";
+    const pp=document.getElementById("apiPass-"+ex); if(pp) pp.value=apiDraft[ex].passphrase||"";
+  }
+  if(apiFocusState&&apiFocusState.id){
+    const el=document.getElementById(apiFocusState.id);
+    if(el){try{el.focus();if(typeof apiFocusState.start==="number"&&el.setSelectionRange)el.setSelectionRange(apiFocusState.start,apiFocusState.end)}catch(e){}}
+  }
+}
+
+if(cexGrid){
+  cexGrid.addEventListener("input",function(ev){
+    const t=ev.target; if(!t||!t.id) return;
+    for(const ex of FIXED_EXCHANGES){
+      if(t.id==="apiKey-"+ex) apiDraft[ex].key=t.value;
+      if(t.id==="apiSecret-"+ex) apiDraft[ex].secret=t.value;
+      if(t.id==="apiPass-"+ex) apiDraft[ex].passphrase=t.value;
+    }
+  });
+  cexGrid.addEventListener("click",function(ev){
+    const btn=ev.target.closest&&ev.target.closest(".blunder-btn");
+    if(!btn) return;
+    const id=btn.getAttribute("data-blunder-id"); if(!id) return;
+    const detail=document.getElementById(id); if(!detail) return;
+    detail.classList.toggle("open");
+    if(detail.classList.contains("open")) openBlunderIds.add(id); else openBlunderIds.delete(id);
+  });
+}
+function saveBlunderOpen(){
+  openBlunderIds=new Set();
+  document.querySelectorAll(".blunder-detail.open").forEach(function(el){if(el.id)openBlunderIds.add(el.id)});
+}
+function restoreBlunderOpen(){
+  openBlunderIds.forEach(function(id){const el=document.getElementById(id);if(el)el.classList.add("open")});
+}
+
+window.onToggleExchange=async function(exName){
+  const ex=String(exName||"").toUpperCase();
+  const cur=(currentState.exchanges||[]).find(function(x){return String(x.name||"").toUpperCase()===ex});
+  const curOn=(cur&&cur.enabled===true);
+  const nextEnabled=!curOn;
+  if(nextEnabled&&!(cur&&cur.hasApiKey)){
+    showToast("API KEY REQUIRED",true);
+    return;
+  }
+  try{
+    await postConfigToServer({toggleExchange:{exchange:ex.toLowerCase(),enabled:nextEnabled}});
+    playTing(1318.5);
+    await fetchState();
+  }catch(e){showToast(e.message||("Gagal ubah status "+ex),true)}
+};
+
+window.onSaveApiExchange=async function(exName){
+  const ex=String(exName||"").toUpperCase();
+  saveApiDraftFromDOM();
+  const cur=(currentState.exchanges||[]).find(function(x){return String(x.name||"").toUpperCase()===ex});
+  const key=(apiDraft[ex]&&apiDraft[ex].key||"").trim();
+  const secret=(apiDraft[ex]&&apiDraft[ex].secret||"").trim();
+  const pass=(apiDraft[ex]&&apiDraft[ex].passphrase||"").trim();
+  if((!key||!secret)&&!(cur&&cur.hasApiKey)){
+    showToast("API KEY REQUIRED: isi API Key & Secret "+ex,true);
+    return;
+  }
+  const obj={};
+  obj[ex.toLowerCase()]={key:key,secret:secret,passphrase:pass};
+  try{
+    await postConfigToServer({apiKeys:obj});
+    apiDraft[ex]={key:"",secret:"",passphrase:""};
+    playTing(1318.5);
+    await fetchState();
+    showToast(ex+" tersimpan dan otomatis ON");
+  }catch(e){showToast("Gagal simpan API "+ex+": "+e.message,true)}
+};
+
+function renderCaDrawer(){
+  caDrawer.innerHTML="";
+  const list=savedCaIds.concat([""]);
+  list.forEach(function(val,idx){
+    const row=document.createElement("div"); row.className="id-row";
+    const tag=document.createElement("span"); tag.className="id-tag"; tag.textContent=idx<savedCaIds.length?("CA#"+(idx+1)):"BARU";
+    const input=document.createElement("input"); input.type="text"; input.className="id-input ca-id-input";
+    input.placeholder="SYMBOL:ADDRESS"; input.value=val||"";
+    input.addEventListener("input",function(){caIsDirty=true});
+    row.appendChild(tag); row.appendChild(input); caDrawer.appendChild(row);
+  });
+  document.getElementById("caCountLabel").textContent="CA IDs: "+savedCaIds.filter(function(x){return String(x||"").trim()!==""}).length;
+}
+async function saveCaDrawer(){
+  const inputs=Array.from(caDrawer.querySelectorAll(".ca-id-input"));
+  const raw=inputs.map(function(i){return i.value.trim()}).filter(function(v){return v.length>0});
+  const inv=raw.filter(function(v){return !isValidCaFormat(v)});
+  if(inv.length>0){showToast("Format wajib SYMBOL:ADDRESS (simbol tidak boleh kosong): "+inv.join(", "),true);return}
+  savedCaIds=raw; caIsDirty=false; renderCaDrawer();
+  try{await postConfigToServer({caIds:savedCaIds});playTing(1318.5);await fetchState()}catch(e){showToast("Gagal simpan CA: "+e.message,true)}
+}
+async function setCaAuto(on){
+  try{
+    await postConfigToServer({caAutoEnabled:on});
+    document.getElementById("caAutoLabel").textContent="AUTO SCAN: "+(on?"ON":"OFF");
+    showToast("AUTO SCAN: "+(on?"ON":"OFF"));
+    await fetchState();
+  }catch(e){showToast("Gagal ubah Auto Scan: "+e.message,true)}
+}
+document.getElementById("btnCaAutoOn").addEventListener("click",function(){setCaAuto(true)});
+document.getElementById("btnCaAutoOff").addEventListener("click",function(){setCaAuto(false)});
+document.getElementById("btnAddCaManual").addEventListener("click",async function(){
+  const inp=document.getElementById("inpCaManual");
+  const v=inp?inp.value.trim():"";
+  if(!v){showToast("Masukkan format SYMBOL:ADDRESS",true);return}
+  if(!isValidCaFormat(v)){showToast("Format wajib SYMBOL:ADDRESS (simbol wajib diisi)",true);return}
+  try{
+    await postConfigToServer({caAdd:v});
+    inp.value="";
+    showToast("CA ditambahkan: "+v);
+    await fetchState();
+  }catch(e){showToast("Gagal tambah CA: "+e.message,true)}
+});
+
+function renderDevDrawer(){
+  devDrawer.innerHTML="";
+  for(let i=0;i<DEV_ID_LIMIT;i++){
+    const row=document.createElement("div"); row.className="id-row";
+    const tag=document.createElement("span"); tag.className="id-tag"; tag.textContent="ID-"+String(i+1).padStart(3,"0");
+    const input=document.createElement("input"); input.type="text"; input.className="id-input dev-id-input";
+    input.placeholder="WALLET:TOKEN:PCT"; input.value=savedDevIds[i]||"";
+    input.addEventListener("input",function(){devIsDirty=true});
+    row.appendChild(tag); row.appendChild(input); devDrawer.appendChild(row);
+  }
+  const filled=savedDevIds.filter(function(x){return String(x||"").trim()!==""}).length;
+  document.getElementById("devCountLabel").textContent="DEV IDs: "+filled+"/100";
+}
+async function saveDevDrawer(){
+  const inputs=Array.from(devDrawer.querySelectorAll(".dev-id-input"));
+  const next=Array.from({length:DEV_ID_LIMIT},function(_,i){return inputs[i]?inputs[i].value.trim():""});
+  const inv=next.filter(function(v){return v&&!isValidDevFormat(v)});
+  if(inv.length>0){showToast("Format wajib WALLET:TOKEN:PCT (0..100). Cek: "+inv.join(", "),true);return}
+  savedDevIds=next; devIsDirty=false; renderDevDrawer();
+  try{await postConfigToServer({devIds:savedDevIds});playTing(1318.5);await fetchState()}catch(e){showToast("Gagal simpan Dev: "+e.message,true)}
+}
+btnToggleDevFilter.addEventListener("click",async function(){
+  const next=!devFilterState;
+  try{
+    await postConfigToServer({devFilterEnabled:next});
+    devFilterState=next;
+    btnToggleDevFilter.textContent="DEV FILTER: "+(devFilterState?"ON":"OFF");
+    await fetchState();
+  }catch(e){showToast("Gagal ubah DEV FILTER: "+e.message,true)}
+});
+btnToggleCaIds.addEventListener("click",function(){caDrawerOpen=!caDrawerOpen;caDrawer.classList.toggle("open",caDrawerOpen);if(caDrawerOpen)renderCaDrawer()});
+btnSaveCaIds.addEventListener("click",function(){saveCaDrawer()});
+btnToggleDevIds.addEventListener("click",function(){devDrawerOpen=!devDrawerOpen;devDrawer.classList.toggle("open",devDrawerOpen);renderDevDrawer()});
+btnSaveDevIds.addEventListener("click",function(){saveDevDrawer()});
+
+btnResetBought.addEventListener("click",async function(){
+  if(!confirm("Reset data pembelian?"))return;
+  try{await postConfigToServer({resetPembelian:true});playTing(1174.66);await fetchState()}catch(e){showToast("Gagal reset: "+e.message,true)}
+});
+window.onRetryTpSlot=async function(exName,slotId){
+  try{await postConfigToServer({retryTp:{exchange:String(exName).toLowerCase(),slotId:slotId}});playTing(1318.5);await fetchState()}catch(e){showToast("Gagal pasang TP ulang: "+e.message,true)}
+};
+window.onManualSellSlot=async function(exName,slotId){
+  if(!confirm("Jual manual "+exName+" Slot "+slotId+"?"))return;
+  try{await postConfigToServer({manualSell:{exchange:String(exName).toLowerCase(),slotId:slotId}});playTing(1174.66);await fetchState()}catch(e){showToast("Gagal jual manual: "+e.message,true)}
+};
+
+const SPIDER_INPUT_IDS=["inpSpiderToken","inpSpiderDevPct","inpSpiderWalletCount","inpSpiderTotalToken","selSpiderMode","inpBlunderWarn","inpBlunderMax"];
+SPIDER_INPUT_IDS.forEach(function(id){
+  const el=document.getElementById(id);
+  if(el) el.addEventListener("input",function(){spiderDirty=true});
+  if(el) el.addEventListener("change",function(){spiderDirty=true});
+});
+
+document.getElementById("btnPreset50Wallets").addEventListener("click",function(){
+  document.getElementById("inpSpiderWalletCount").value=50;
+  spiderDirty=true;
+});
+document.getElementById("btnPreset100Wallets").addEventListener("click",function(){
+  document.getElementById("inpSpiderWalletCount").value=100;
+  spiderDirty=true;
+});
+
+document.getElementById("btnApplySpider").addEventListener("click",async function(){
+  const payload={blunder:{
+    token:String(document.getElementById("inpSpiderToken").value||"PEPE").trim().toUpperCase(),
+    totalDevPct:Number(document.getElementById("inpSpiderDevPct").value),
+    walletCount:Number(document.getElementById("inpSpiderWalletCount").value),
+    totalToken:Number(document.getElementById("inpSpiderTotalToken").value),
+    mode:String(document.getElementById("selSpiderMode").value||"rata"),
+    warningPct:Number(document.getElementById("inpBlunderWarn").value),
+    dangerPct:Number(document.getElementById("inpBlunderMax").value)
+  }};
+  try{
+    await postConfigToServer(payload);
+    spiderDirty=false;
+    playTing(1318.5);
+    showToast("Pengaturan jaring diterapkan");
+    await fetchState();
+  }catch(e){showToast("Gagal menerapkan jaring: "+e.message,true)}
+});
+
+document.getElementById("btnResetWalletSell").addEventListener("click",async function(){
+  try{
+    await postConfigToServer({resetWalletSell:true});
+    selectedSpiderIdx=-1;
+    document.getElementById("blunderDetailBox").style.display="none";
+    playTing(1174.66);
+    showToast("Penjualan per-wallet direset");
+    await fetchState();
+  }catch(e){showToast("Gagal reset jual: "+e.message,true)}
+});
+
+function openNodeInspector(idx){
+  const splits=spiderData.splits||[];
+  const sp=splits[idx];
+  if(!sp) return;
+  selectedSpiderIdx=idx;
+  const box=document.getElementById("blunderDetailBox");
+  box.style.display="block";
+  const soldVal=Number(sp.soldPct||0);
+  const maxSell=Number(sp.initialPct||0);
+  const rng=document.getElementById("rngNodeSell");
+  rng.max=String(maxSell);
+  rng.value=String(soldVal);
+  updateNodeInspectorText(sp,soldVal);
+  drawSpiderWeb();
+}
+
+function updateNodeInspectorText(sp,soldPct){
+  const curPct=Math.max(0,Number(sp.initialPct||0)-Number(soldPct||0));
+  const curTok=Math.round((curPct/100)*Number(spiderData.totalToken||1000000));
+  document.getElementById("nodeSellPctLabel").textContent="Jual "+Number(soldPct||0).toFixed(4)+"% (Sisa "+curPct.toFixed(4)+"%)";
+  document.getElementById("nodeDetailHeader").innerHTML=
+    "<b>"+escapeHtml(sp.label)+"</b> • Wallet: <code>"+escapeHtml(String(sp.wallet||"-"))+"</code> • Token: <b>"+escapeHtml(sp.token||spiderData.token)+"</b><br>"+
+    "Porsi Awal: <b>"+fmtNum(sp.initialPct,4)+"%</b> ("+Number(sp.initialTokens||0).toLocaleString("id-ID")+") • "+
+    "Porsi Saat Ini: <b>"+fmtNum(curPct,4)+"%</b> ("+curTok.toLocaleString("id-ID")+")";
+}
+
+document.getElementById("rngNodeSell").addEventListener("input",function(ev){
+  const sp=(spiderData.splits||[])[selectedSpiderIdx];
+  if(!sp) return;
+  updateNodeInspectorText(sp,Number(ev.target.value));
+});
+document.getElementById("btnNodeSellAll").addEventListener("click",function(){
+  const sp=(spiderData.splits||[])[selectedSpiderIdx];
+  if(!sp) return;
+  const rng=document.getElementById("rngNodeSell");
+  rng.value=rng.max;
+  updateNodeInspectorText(sp,Number(rng.value));
+});
+document.getElementById("btnNodeRestore").addEventListener("click",function(){
+  const sp=(spiderData.splits||[])[selectedSpiderIdx];
+  if(!sp) return;
+  const rng=document.getElementById("rngNodeSell");
+  rng.value="0";
+  updateNodeInspectorText(sp,0);
+});
+document.getElementById("btnNodeSaveSell").addEventListener("click",async function(){
+  const sp=(spiderData.splits||[])[selectedSpiderIdx];
+  if(!sp) return;
+  const soldPct=Number(document.getElementById("rngNodeSell").value);
+  const patch={blunder:{walletSells:{}}};
+  patch.blunder.walletSells[sp.label]=soldPct;
+  try{
+    await postConfigToServer(patch);
+    playTing(1318.5);
+    showToast("Penjualan "+sp.label+" disimpan ("+soldPct.toFixed(4)+"%)");
+    await fetchState();
+  }catch(e){showToast("Gagal simpan jual wallet: "+e.message,true)}
+});
+
+document.getElementById("spiderCanvas").addEventListener("click",function(ev){
+  const canvas=ev.target;
+  const rect=canvas.getBoundingClientRect();
+  const scaleX=canvas.width/rect.width,scaleY=canvas.height/rect.height;
+  const mx=(ev.clientX-rect.left)*scaleX,my=(ev.clientY-rect.top)*scaleY;
+  const splits=spiderData.splits||[];
+  const n=splits.length;
+  const cx=canvas.width*0.5,cy=canvas.height*0.52;
+  let best=-1,bestD=28;
+  for(let i=0;i<n;i++){
+    let rad,ang;
+    if(n<=30){rad=Math.min(canvas.width,canvas.height)*0.38;ang=(i/Math.max(n,1))*Math.PI*2;}
+    else if(i<30){rad=Math.min(canvas.width,canvas.height)*0.25;ang=(i/30)*Math.PI*2;}
+    else{rad=Math.min(canvas.width,canvas.height)*0.40;ang=((i-30)/Math.max(n-30,1))*Math.PI*2+0.11;}
+    const x=cx+Math.cos(ang)*rad,y=cy+Math.sin(ang)*rad*0.85;
+    const d=Math.hypot(mx-x,my-y);
+    if(d<bestD){bestD=d;best=i;}
+  }
+  if(best>=0) openNodeInspector(best);
+});
+
+function syncSpiderData(data){
+  const src=data&&data.blunderSpider&&typeof data.blunderSpider==="object"?data.blunderSpider:{};
+  const holdingPct=parseNum(src.devHoldingPct)!=null?parseNum(src.devHoldingPct):parseNum(src.totalDevPct);
+  const cfgDevPct=parseNum(src.configuredDevPct)!=null?parseNum(src.configuredDevPct):(holdingPct!=null?holdingPct:10);
+  const totalTok=src.totalToken!=null?src.totalToken:1000000;
+  const curTokSum=src.currentTokenSum!=null?src.currentTokenSum:totalTok;
+
+  const splits=Array.isArray(src.splits)?src.splits.map(function(sp,idx){
+    return {
+      index:idx,
+      label:sp.label||("W"+(idx+1)),
+      wallet:sp.wallet||"",
+      token:sp.token||src.token||"PEPE",
+      initialPct:parseNum(sp.initialPct)!=null?parseNum(sp.initialPct):parseNum(sp.pct)||0,
+      pct:parseNum(sp.pct)!=null?parseNum(sp.pct):0,
+      soldPct:parseNum(sp.soldPct)!=null?parseNum(sp.soldPct):0,
+      initialTokens:parseNum(sp.initialTokens)||0,
+      tokens:parseNum(sp.tokens)||0
+    };
+  }):[];
+
+  if(typeof src.devFilterEnabled==="boolean"){
+    devFilterState=src.devFilterEnabled;
+    btnToggleDevFilter.textContent="DEV FILTER: "+(devFilterState?"ON":"OFF");
+  }
+  if(typeof src.warningPct==="number") spiderWarningPct=src.warningPct;
+  if(typeof src.dangerPct==="number") spiderDangerPct=src.dangerPct;
+
+  spiderData={
+    token:src.token||"PEPE",
+    configuredDevPct:cfgDevPct,
+    totalDevPct:holdingPct,
+    devHoldingPct:holdingPct,
+    blunderHoldingPct:holdingPct,
+    walletCount:src.walletCount||splits.length||100,
+    totalToken:totalTok,
+    currentTokenSum:curTokSum,
+    avgPctPerWallet:src.avgPctPerWallet!=null?src.avgPctPerWallet:0,
+    mode:src.mode||"rata",
+    splits:splits
+  };
+
+  const activeId=document.activeElement?document.activeElement.id:"";
+  if(!spiderDirty && SPIDER_INPUT_IDS.indexOf(activeId)===-1){
+    document.getElementById("inpSpiderToken").value=spiderData.token;
+    document.getElementById("inpSpiderDevPct").value=spiderData.configuredDevPct;
+    document.getElementById("inpSpiderWalletCount").value=spiderData.walletCount;
+    document.getElementById("inpSpiderTotalToken").value=spiderData.totalToken;
+    document.getElementById("selSpiderMode").value=spiderData.mode;
+    document.getElementById("inpBlunderWarn").value=spiderWarningPct;
+    document.getElementById("inpBlunderMax").value=spiderDangerPct;
+  }
+
+  const pctVal=holdingPct!=null?holdingPct:0;
+  let statusLabel="SEHAT";
+  if(pctVal>=spiderDangerPct) statusLabel="BAHAYA";
+  else if(pctVal>=spiderWarningPct) statusLabel="WASPADA";
+
+  document.getElementById("statSpiderWallets").textContent=String(spiderData.walletCount);
+  document.getElementById("statSpiderMode").textContent="Mode: "+spiderData.mode.toUpperCase();
+  document.getElementById("statSpiderTokens").textContent=Number(spiderData.currentTokenSum||0).toLocaleString("id-ID");
+  document.getElementById("statSpiderTokenSym").textContent="Token Tersisa • Total: "+Number(spiderData.totalToken||0).toLocaleString("id-ID");
+  document.getElementById("statSpiderAvg").textContent=fmtNum(spiderData.avgPctPerWallet,4)+"%";
+  document.getElementById("statSpiderDev").textContent=fmtNum(pctVal,2)+"%";
+  document.getElementById("statSpiderStatus").textContent="Status: "+statusLabel;
+  document.getElementById("spiderSummaryLabel").textContent=spiderData.token+" • Sisa Dev: "+fmtNum(pctVal,2)+"% (Setting "+fmtNum(spiderData.configuredDevPct,2)+"%) • "+splits.length+" Wallet • "+statusLabel;
+
+  if(selectedSpiderIdx>=0 && splits[selectedSpiderIdx]){
+    const sp=splits[selectedSpiderIdx];
+    const rng=document.getElementById("rngNodeSell");
+    rng.max=String(sp.initialPct||0);
+    rng.value=String(sp.soldPct||0);
+    updateNodeInspectorText(sp,sp.soldPct||0);
+  }
+}
+
+// JANGAN DIUBAH: Warna pusat jaring hijau SEHAT, kuning WASPADA, merah BAHAYA
+function drawSpiderWeb(){
+  const canvas=document.getElementById("spiderCanvas");
+  if(!canvas)return;
+  const ctx=canvas.getContext("2d");
+  const w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+
+  const splits=spiderData.splits||[];
+  const n=splits.length;
+  if(n===0){
+    ctx.fillStyle="#8a9bb8";
+    ctx.font="bold 12px monospace";
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.fillText("Belum ada data wallet pada jaring",w*0.5,h*0.5);
+    return;
+  }
+
+  spiderTick+=0.035;
+  const cx=w*0.5,cy=h*0.52;
+  const totalPct=spiderData.devHoldingPct!=null?spiderData.devHoldingPct:0;
+
+  let centerColor="#16ff8a", centerStatus="SEHAT";
+  if(totalPct>=spiderDangerPct){centerColor="#ff4757";centerStatus="BAHAYA"}
+  else if(totalPct>=spiderWarningPct){centerColor="#ffd000";centerStatus="WASPADA"}
+
+  for(let r=1;r<=3;r++){
+    const rad=(Math.min(w,h)*0.44)*(r/3);
+    ctx.strokeStyle="rgba(0,240,255,0.12)";
+    ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.arc(cx,cy,rad,0,Math.PI*2);
+    ctx.stroke();
+  }
+
+  const outer=splits.map(function(sp,i){
+    let rad,ang;
+    if(n<=30){rad=Math.min(w,h)*0.38;ang=(i/Math.max(n,1))*Math.PI*2;}
+    else if(i<30){rad=Math.min(w,h)*0.25;ang=(i/30)*Math.PI*2;}
+    else{rad=Math.min(w,h)*0.40;ang=((i-30)/Math.max(n-30,1))*Math.PI*2+0.11;}
+    return{x:cx+Math.cos(ang)*rad,y:cy+Math.sin(ang)*rad*0.85,label:sp.label,pct:sp.pct,tokens:sp.tokens,idx:i};
+  });
+
+  outer.forEach(function(nd){
+    const isSel=nd.idx===selectedSpiderIdx;
+    const pctNum=Number(nd.pct)||0;
+    const thick=1+Math.min(4,pctNum*0.8);
+    ctx.strokeStyle=isSel?"rgba(255,208,0,0.95)":"rgba(0,240,255,0.42)";
+    ctx.lineWidth=isSel?2.5:thick;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(nd.x,nd.y);ctx.stroke();
+  });
+
+  const remTokDisplay=Number(spiderData.currentTokenSum!=null?spiderData.currentTokenSum:spiderData.totalToken||0).toLocaleString("id-ID");
+  ctx.fillStyle="#8a9bb8";
+  ctx.font="bold 10px monospace";
+  ctx.textAlign="left";
+  ctx.fillText("Cabang: "+n+" Wallet • Token Tersisa: "+remTokDisplay,12,18);
+
+  outer.forEach(function(nd){
+    const isSel=nd.idx===selectedSpiderIdx;
+    ctx.fillStyle=isSel?"#ffd000":"#0b101b";
+    ctx.strokeStyle=isSel?"#ffd000":"#00f0ff";
+    ctx.lineWidth=isSel?2.2:1.3;
+    const r=isSel?14:10;
+    ctx.beginPath();ctx.arc(nd.x,nd.y,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle=isSel?"#05070d":"#eef4ff";
+    ctx.font="bold 8px monospace";
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.fillText(nd.label,nd.x,nd.y);
+  });
+
+  if(selectedSpiderIdx>=0&&outer[selectedSpiderIdx]){
+    const nd=outer[selectedSpiderIdx];
+    const bx=Math.min(w-110,Math.max(110,nd.x)),by=Math.max(36,nd.y-28);
+    ctx.fillStyle="rgba(5,7,13,0.92)";
+    ctx.fillRect(bx-105,by-14,210,24);
+    ctx.strokeStyle="#ffd000";
+    ctx.strokeRect(bx-105,by-14,210,24);
+    ctx.fillStyle="#ffd000";
+    ctx.font="bold 10px monospace";
+    ctx.textAlign="center";
+    ctx.fillText(nd.label+": "+fmtNum(nd.pct,2)+"% ("+Number(nd.tokens||0).toLocaleString("id-ID")+" tok)",bx,by-2);
+  }
+
+  const pulseR=30+Math.sin(spiderTick*2.2)*2;
+  ctx.fillStyle=centerColor+"33";
+  ctx.beginPath();ctx.arc(cx,cy,pulseR+8,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#101726";
+  ctx.strokeStyle=centerColor;
+  ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(cx,cy,pulseR,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#fff";
+  ctx.font="bold 13px monospace";
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillText(fmtNum(totalPct,1)+"%",cx,cy-6);
+  ctx.fillStyle=centerColor;
+  ctx.font="bold 9px monospace";
+  ctx.fillText(centerStatus,cx,cy+9);
+}
+
+function isSlotOccupied(sl){
+  if(!sl||sl.empty)return false;
+  const st=String(sl.status||"").toUpperCase();
+  if(st==="KOSONG"||st==="EMPTY")return false;
+  return Boolean(sl.symbol||sl.pair||sl.tpGagal);
+}
+function formatHoldDuration(sl){
+  const raw=sl.holdSince||sl.buyTime||sl.boughtAt||sl.createdAt||sl.timestamp;
+  if(!raw)return "TAHAN";
+  const ms=typeof raw==="number"?raw:Date.parse(raw);
+  if(!Number.isFinite(ms)||ms<=0)return "TAHAN";
+  const diff=Math.max(0,Math.floor((Date.now()-ms)/1000));
+  const jam=Math.floor(diff/3600),menit=Math.floor((diff%3600)/60),detik=diff%60;
+  if(jam>0)return jam+"j "+menit+"m";
+  if(menit>0)return menit+"m "+detik+"d";
+  return detik+"d";
+}
+
+function normalizeExchanges(rawList){
+  const map=new Map();
+  if(Array.isArray(rawList)){
+    for(const it of rawList){
+      const k=String(it&&it.name||it&&it.exchange||"").toUpperCase().trim();
+      if(k)map.set(k,it);
+    }
+  }
+  return FIXED_EXCHANGES.map(function(exName){
+    const src=map.get(exName)||{};
+    const rawSlots=Array.isArray(src.slots)?src.slots:[];
+    const two=[0,1].map(function(idx){
+      const s=rawSlots[idx];
+      const orderNo=(s&&s.orderNo)||idx+1;
+      const orderGlobal=(s&&s.orderGlobal)||(FIXED_EXCHANGES.indexOf(exName)*2+idx+1);
+      if(!s||!isSlotOccupied(s))return{empty:true,status:"MEMINDAI",tpGagal:false,orderNo:orderNo,orderGlobal:orderGlobal};
+      return{
+        empty:false,
+        symbol:s.symbol,
+        hargaBeli:s.hargaBeli,
+        hargaLive:s.hargaLive!=null?s.hargaLive:null,
+        pnlLive:s.pnlLive!=null?s.pnlLive:null,
+        pnlLivePct:s.pnlLivePct!=null?s.pnlLivePct:null,
+        jumlahTerbeli:s.jumlahTerbeli,
+        remainingPct:s.remainingPct,
+        modal:s.modal,
+        holdSince:s.holdSince,
+        tpGagal:Boolean(s.tpGagal),
+        status:s.tpGagal?"SLOT AKTIF - TP GAGAL":"TAHAN",
+        orderNo:orderNo,
+        orderGlobal:orderGlobal,
+        blunder:s.blunder||null
+      };
+    });
+    const exPnl=parseNum(src.totalPnl!=null?src.totalPnl:(src.pnl!=null?src.pnl:0))||0;
+    const activeOn=(src.enabled===true && Boolean(src.hasApiKey));
+    return{
+      name:exName,
+      freeUsdt:typeof src.freeUsdt==="number"?src.freeUsdt:0,
+      totalPnl:exPnl,
+      uptime:src.uptime||"0j 00m",
+      enabled:activeOn,
+      hasApiKey:Boolean(src.hasApiKey),
+      maskedKey:src.maskedKey||"",
+      connected:Boolean(src.connected),
+      privateOrder:Boolean(src.privateOrder),
+      apiNote:src.apiNote||(activeOn?"LIVE ON":"OFF - API KEY REQUIRED"),
+      slots:two
+    };
+  });
+}
+
+window.onSelectSlotForChart=async function(sym){
+  const clean=String(sym||"").trim().toUpperCase();
+  if(!clean) return;
+  try{
+    await postConfigToServer({selectAsset:clean});
+    await fetchState();
+    showToast("Grafik beralih ke aset: "+clean);
+  }catch(e){
+    document.getElementById("candleSymbolLabel").textContent=clean;
+  }
+};
+
+function updateCandleSeries(data){
+  const sym=String(data.candleSymbol||"").trim();
+  const list=Array.isArray(data.candles)?data.candles:[];
+  const msgEl=document.getElementById("candleEmptyMsg");
+  const lblEl=document.getElementById("candleSymbolLabel");
+  if(!sym || list.length===0){
+    candleSeries=[];
+    lblEl.textContent=sym||"Belum ada aset dipilih";
+    msgEl.style.display="block";
+    msgEl.textContent="No candle data untuk aset ini";
+    return;
+  }
+  msgEl.style.display="none";
+  lblEl.textContent=sym+" • LIVE";
+  candleSeries=list.slice(-45).map(function(c){
+    return {
+      o:parseNum(c.o!=null?c.o:c.open)||0,
+      h:parseNum(c.h!=null?c.h:c.high)||0,
+      l:parseNum(c.l!=null?c.l:c.low)||0,
+      c:parseNum(c.c!=null?c.c:c.close)||0
+    };
+  });
+}
+
+function drawCandleChart(){
+  const canvas=document.getElementById("candleCanvas");
+  if(!canvas)return;
+  const ctx=canvas.getContext("2d");
+  const w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  if(candleSeries.length===0)return;
+  let minP=Infinity,maxP=-Infinity;
+  for(const c of candleSeries){if(c.l<minP)minP=c.l;if(c.h>maxP)maxP=c.h}
+  if(minP===maxP){minP=minP*0.999||0;maxP=maxP*1.001||1}
+  const pad=16,plotH=h-pad*2,stepX=(w-pad*2)/Math.max(candleSeries.length,1),bodyW=Math.max(4,Math.min(14,stepX*0.6));
+  const toY=function(v){return pad+(1-(v-minP)/(maxP-minP))*plotH};
+  candleSeries.forEach(function(c,i){
+    const cx=pad+i*stepX+stepX/2;
+    const bull=c.c>=c.o;
+    const col=bull?"#16ff8a":"#ff4757";
+    ctx.strokeStyle=col;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(cx,toY(c.h));ctx.lineTo(cx,toY(c.l));ctx.stroke();
+    const yO=toY(c.o),yC=toY(c.c),top=Math.min(yO,yC),boxH=Math.max(2,Math.abs(yC-yO));
+    ctx.fillStyle=col;ctx.fillRect(cx-bodyW/2,top,bodyW,boxH);
+  });
+}
+
+function updatePnlSeries(data,exchanges){
+  if(Array.isArray(data.pnlHistory)&&data.pnlHistory.length>0){
+    pnlSeries=data.pnlHistory.slice(-60).map(function(v){return {v:parseNum(v)||0}});
+  }else{
+    const sum=exchanges.reduce(function(a,e){return a+(parseNum(e.totalPnl)||0)},0);
+    pnlSeries=[{v:sum}];
+  }
+  const latest=pnlSeries.length>0?pnlSeries[pnlSeries.length-1].v:0;
+  const lbl=document.getElementById("pnlLatestLabel");
+  lbl.textContent=(latest>=0?"+":"")+latest.toFixed(2)+" USDT";
+  lbl.style.color=latest>=0?"#16ff8a":"#ff4757";
+}
+
+function drawPnlChart(){
+  const canvas=document.getElementById("pnlCanvas");
+  if(!canvas)return;
+  const ctx=canvas.getContext("2d");
+  const w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  if(pnlSeries.length===0)return;
+  let minV=0,maxV=0;
+  for(const p of pnlSeries){if(p.v<minV)minV=p.v;if(p.v>maxV)maxV=p.v}
+  if(minV===maxV){minV-=1;maxV+=1}
+  const pad=16,plotH=h-pad*2;
+  const toY=function(v){return pad+(1-(v-minV)/(maxV-minV))*plotH};
+  const zeroY=toY(0);
+  ctx.strokeStyle="#2b3b59";ctx.lineWidth=1;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(pad,zeroY);ctx.lineTo(w-pad,zeroY);ctx.stroke();ctx.setLineDash([]);
+  for(let i=1;i<pnlSeries.length;i++){
+    const prev=pnlSeries[i-1],cur=pnlSeries[i];
+    const x1=pad+((i-1)/Math.max(pnlSeries.length-1,1))*(w-pad*2),x2=pad+(i/Math.max(pnlSeries.length-1,1))*(w-pad*2);
+    ctx.strokeStyle=cur.v>=0?"#16ff8a":"#ff4757";ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.moveTo(x1,toY(prev.v));ctx.lineTo(x2,toY(cur.v));ctx.stroke();
+  }
+}
+
+function renderRewardBox(data){
+  const rw=data.reward||{};
+  const total=parseNum(rw.total)||0,today=parseNum(rw.today)||0,last=parseNum(rw.last)||0;
+  const pair=rw.lastPair||"-";
+  document.getElementById("rewardTotal").textContent=fmtNum(total,2)+" USDT";
+  document.getElementById("rewardToday").textContent=(today>=0?"+":"")+fmtNum(today,2)+" USDT";
+  document.getElementById("rewardLast").textContent=(last>=0?"+":"")+fmtNum(last,2)+" USDT";
+  document.getElementById("rewardLastPair").textContent="Pair: "+pair;
+  if(prevRewardTotalNum!==null&&total>prevRewardTotalNum)playTing(1567.98);
+  prevRewardTotalNum=total;
+}
+
+function renderHistoryTable(data){
+  const tbody=document.getElementById("historyBody");
+  const list=Array.isArray(data.history)?data.history:[];
+  tbody.innerHTML=list.slice().reverse().map(function(item){
+    const typeVal=["BELI","TP","SL","SELL"].indexOf(item.type)!==-1?item.type:"BELI";
+    const pair=item.pair||item.symbol||"-";
+    const beli=item.beliHarga!=null?item.beliHarga:"-";
+    const jual=item.jualHold||"TAHAN";
+    const pnlNum=parseNum(item.untungRugi!=null?item.untungRugi:0);
+    const cls=pnlNum===null?"":pnlNum>=0?"pnl-pos":"pnl-neg";
+    const txt=pnlNum!==null?((pnlNum>=0?"+":"")+fmtNum(pnlNum,2)+" USDT"):String(item.untungRugi||"");
+    const _tc=typeVal==="SL"?"color:#ff4757":typeVal==="SELL"?"color:#ffd000":typeVal==="TP"?"color:#16ff8a":"";
+    return "<tr><td><strong style=\""+_tc+"\">"+escapeHtml(typeVal)+"</strong></td><td><strong>"+escapeHtml(pair)+"</strong></td><td>"+escapeHtml(beli)+"</td><td>"+escapeHtml(jual)+"</td><td class=\""+cls+"\">"+escapeHtml(txt)+"</td></tr>";
+  }).join("");
+}
+
+function renderLogsSafe(el,logs){
+  el.innerHTML="";
+  const list=Array.isArray(logs)?logs:[];
+  const frag=document.createDocumentFragment();
+  for(const l of list){
+    const row=document.createElement("div");row.className="log-row";
+    const timeText=l.ts?("["+new Date(l.ts).toLocaleTimeString("en-GB",{hour12:false})+"] "):"";
+    const exSpan=document.createElement("span");exSpan.className="log-ex";exSpan.textContent=timeText+"["+(l.exchange||"-")+"]";
+    const msgSpan=document.createElement("span");msgSpan.textContent=String(l.line==null?"":l.line);
+    row.appendChild(exSpan);row.appendChild(msgSpan);frag.appendChild(row);
+  }
+  el.appendChild(frag);
+  el.scrollTop=el.scrollHeight;
+}
+
+function renderState(data){
+  saveApiDraftFromDOM(); saveBlunderOpen();
+  const focusedId=document.activeElement?document.activeElement.id:"";
+  const isApiFocused=Boolean(focusedId&&(focusedId.indexOf("apiKey-")===0||focusedId.indexOf("apiSecret-")===0||focusedId.indexOf("apiPass-")===0));
+
+  if(backendReachable){
+    if(typeof data.liveTradingEnabled==="boolean"){
+      liveTradingEnabledState=data.liveTradingEnabled;
+      btnLiveOrderToggle.textContent=liveTradingEnabledState?"ORDER LIVE: AKTIF":"ORDER LIVE: GUARD";
+      btnLiveOrderToggle.className="toggle-btn "+(liveTradingEnabledState?"toggle-on":"toggle-off");
+    }
+    if(data.minTrialUsdt!=null && !trialGuardDirty && document.activeElement!==minTrialUsdtInput){
+      minTrialUsdtInput.value=data.minTrialUsdt;
+    }
+    if(Array.isArray(data.caIds)&&!caDrawerOpen&&!caIsDirty){
+      savedCaIds=data.caIds.map(function(x){return String(x||"").trim()}).filter(Boolean);
+      renderCaDrawer();
+    }
+    if(Array.isArray(data.devIds)&&!devDrawerOpen&&!devIsDirty){
+      savedDevIds=Array.from({length:DEV_ID_LIMIT},function(_,i){return String(data.devIds[i]||"").trim()});
+      renderDevDrawer();
+    }
+    document.getElementById("caAutoLabel").textContent="AUTO SCAN: "+(data.caAutoEnabled===true?"ON":"OFF");
+  }
+
+  if(data.trading&&backendReachable) syncTradingUI(data.trading,false);
+
+  const exchanges=normalizeExchanges(data.exchanges);
+  const h=data.header||{};
+  const computedFree=typeof h.freeUsdtTotal==="number"?h.freeUsdtTotal:exchanges.reduce(function(s,ex){return s+(parseNum(ex.freeUsdt)||0)},0);
+  const computedActive=exchanges.reduce(function(s,ex){return s+ex.slots.filter(function(x){return !x.empty}).length},0);
+
+  document.getElementById("kpiFreeUsdt").textContent=fmtNum(computedFree,2)+" USDT";
+  document.getElementById("kpiActiveSlots").textContent=computedActive+" / "+(h.maxSlots!=null?h.maxSlots:10);
+  const curBuys=Number(h.totalBuys||0);
+  document.getElementById("kpiTotalBuys").textContent=String(curBuys);
+  if(prevTotalBuys!==null&&curBuys>prevTotalBuys)playTing(1174.66);
+  prevTotalBuys=curBuys;
+  document.getElementById("kpiTotalHold").textContent=String(Number(h.totalHold!=null?h.totalHold:computedActive));
+  const avg=parseNum(h.avgSpeedSec);
+  document.getElementById("kpiAvgSpeed").textContent=avg!==null?avg+"s":"-";
+
+  const firstUptime=exchanges.find(function(e){return e.uptime})?exchanges.find(function(e){return e.uptime}).uptime:"0j 00m";
+  document.getElementById("sourceModeBadge").textContent=backendReachable
+    ?("SUMBER: /api/state • MODE LIVE ("+(liveTradingEnabledState?"ORDER AKTIF":"GUARD")+" • "+serverBase+")")
+    :(tokenUnauthorized?"TOKEN SALAH - PERIKSA API TOKEN":("MENUNGGU KONEKSI "+serverBase+" • "+(lastFetchError||"Belum ada respons")));
+  document.getElementById("statusSub").textContent="waktu aktif: "+firstUptime+" • "+(backendReachable?"TERHUBUNG (MODE LIVE) • BOT SNIPER 6":tokenUnauthorized?"TOKEN SALAH - PERIKSA API TOKEN":"TERPUTUS");
+
+  const stale=document.getElementById("staleBadge");
+  if(tokenUnauthorized){stale.style.display="inline-block";stale.textContent="TOKEN SALAH - PERIKSA API TOKEN"}
+  else if(!backendReachable&&failedFetchesStreak>=2){stale.style.display="inline-block";stale.textContent="DATA TERAKHIR • SYNC "+lastSyncClock}
+  else stale.style.display="none";
+  if(backendReachable){lastSyncClock=new Date(data.serverTime||Date.now()).toLocaleTimeString("en-GB",{hour12:false})}
+
+  cexGrid.innerHTML=exchanges.map(function(ex){
+    const freeText=typeof ex.freeUsdt==="number"?fmtNum(ex.freeUsdt,2)+" USDT":"0.00 USDT";
+    const plInfo=fmtSignedPl(ex.totalPnl);
+    const isOn=(ex.enabled===true && ex.hasApiKey);
+    const apiStatusHtml=ex.hasApiKey
+      ?"<div class=\"api-status ok\">● KUNCI API TERSIMPAN"+(ex.maskedKey?" ("+escapeHtml(ex.maskedKey)+")":"")+"</div>"
+      :"<div class=\"api-status no\">○ BELUM ADA KUNCI API</div>";
+    const keyPlaceholder=ex.maskedKey?"Tersimpan ("+ex.maskedKey+") — isi baru untuk ganti":"API Key "+ex.name;
+    const secPlaceholder=ex.hasApiKey?"Secret tersimpan — isi baru untuk ganti":"Secret Key";
+    const apiNoteHtml=ex.apiNote?"<div class=\"api-status no\">"+escapeHtml(ex.apiNote)+"</div>":"";
+    const passField=ex.name==="OKX"?"<label>Passphrase</label><input type=\"password\" class=\"api-input\" id=\"apiPass-"+ex.name+"\" placeholder=\"Passphrase OKX\" autocomplete=\"off\" />":"";
+
+    const slotsHtml=ex.slots.slice(0,2).map(function(sl,idx){
+      const orderNo=sl.orderNo||idx+1;
+      const orderGlobal=sl.orderGlobal||(FIXED_EXCHANGES.indexOf(ex.name)*2+idx+1);
+      if(!sl||sl.empty){
+        return "<div class=\"slot-item slot-waiting\"><div class=\"slot-top\"><span>ORDER "+orderNo+" • MEMINDAI</span><span>GLOBAL #"+orderGlobal+"</span></div></div>";
+      }
+      const sym=sl.symbol||"-";
+      const entry=sl.hargaBeli!=null?sl.hargaBeli:"-";
+      const qty=sl.jumlahTerbeli!=null?sl.jumlahTerbeli:"-";
+      const holdDur=formatHoldDuration(sl);
+      const isFailed=Boolean(sl.tpGagal);
+      const badgeText=isFailed?"SLOT AKTIF - TP GAGAL":"TAHAN";
+      const badgeClass=isFailed?"fail-badge":"hold-badge";
+      const btns=isFailed?"<div class=\"slot-btn-row\"><button class=\"btn-act-yellow\" type=\"button\" onclick=\"onRetryTpSlot('"+escapeHtml(ex.name)+"',"+(idx+1)+")\">PASANG TP ULANG</button><button class=\"btn-act-red\" type=\"button\" onclick=\"onManualSellSlot('"+escapeHtml(ex.name)+"',"+(idx+1)+")\">JUAL MANUAL</button></div>":"";
+      const livePx=sl.hargaLive!=null?Number(sl.hargaLive):null;
+      const liveTxt=livePx!=null?livePx.toLocaleString("en-US",{maximumFractionDigits:8}):"-";
+      const pnlPct=sl.pnlLivePct!=null?Number(sl.pnlLivePct):null;
+      const pnlTxt=pnlPct!=null?((pnlPct>=0?"+":"")+pnlPct.toFixed(2)+"%"):"-";
+      const pnlCls=pnlPct!=null?(pnlPct>=0?"pl-pos":"pl-neg"):"";
+      const pnlUsdt=sl.pnlLive!=null?((Number(sl.pnlLive)>=0?"+":"")+Number(sl.pnlLive).toFixed(2)+" USDT"):"";
+      const remTxt=sl.remainingPct!=null?" • Sisa "+Number(sl.remainingPct).toFixed(0)+"%":"";
+      const bl=sl.blunder||null;
+      const blunderId="blunder-"+ex.name+"-"+(idx+1);
+      const blunderHtml=bl?"<div class=\"blunder-box\"><span class=\""+(bl.devMatch?"blunder-ok":"blunder-no")+"\">DEV: "+escapeHtml(bl.status)+(bl.devMatch?" • "+bl.devCount+" wallet":"")+"</span><button class=\"blunder-btn\" type=\"button\" data-blunder-id=\""+blunderId+"\">DETAIL WALLET DEV — "+escapeHtml(sym)+"</button><div class=\"blunder-detail\" id=\""+blunderId+"\"><div>Pair: <b>"+escapeHtml(sym)+"</b> • ORDER "+orderNo+" • GLOBAL #"+orderGlobal+"</div><div>Dev cocok: "+(bl.devMatch?bl.devCount+" wallet":"0")+"</div><div>"+(bl.devWallets&&bl.devWallets.length?"Wallet Dev: "+bl.devWallets.map(function(w){return escapeHtml(String(w).slice(0,12)+"...")}).join(", "):"Wallet Dev: -")+"</div><div>CA cocok: "+(bl.caMatch?escapeHtml(bl.caEntry||""):"-")+"</div></div></div>":"";
+      return "<div class=\"slot-item "+(isFailed?"slot-failed":"")+"\"><div class=\"slot-top\"><span>ORDER "+orderNo+" • "+escapeHtml(badgeText)+escapeHtml(remTxt)+"</span><span>GLOBAL #"+orderGlobal+"</span></div><div style=\"cursor:pointer\" onclick=\"onSelectSlotForChart('"+escapeHtml(sym)+"')\">"+escapeHtml(sym)+" • Beli: <strong>"+escapeHtml(entry)+"</strong> • Qty: <strong>"+escapeHtml(qty)+"</strong></div><div class=\"live-price\">HARGA: "+escapeHtml(liveTxt)+" <span class=\"live-pnl "+pnlCls+"\">"+escapeHtml(pnlTxt)+" "+escapeHtml(pnlUsdt)+"</span></div><div class=\"hold-row\"><span class=\""+badgeClass+"\">"+escapeHtml(badgeText)+"</span><span class=\"hold-dur\">"+escapeHtml(holdDur)+"</span></div>"+blunderHtml+btns+"</div>";
+    }).join("");
+
+    return "<div class=\"cex-card\"><div class=\"cex-header\"><span class=\"cex-name-wrap\"><span class=\"cex-name\">"+escapeHtml(ex.name)+"</span><span class=\"cex-pl-inline "+plInfo.cls+"\">"+escapeHtml(plInfo.text)+"</span></span><span class=\"cex-free\">"+escapeHtml(freeText)+"</span></div><div class=\"api-box\"><label>API Key — "+escapeHtml(ex.name)+"</label><input type=\"text\" class=\"api-input\" id=\"apiKey-"+ex.name+"\" placeholder=\""+escapeHtml(keyPlaceholder)+"\" autocomplete=\"off\" /><label>Secret Key</label><input type=\"password\" class=\"api-input\" id=\"apiSecret-"+ex.name+"\" placeholder=\""+escapeHtml(secPlaceholder)+"\" autocomplete=\"off\" />"+passField+"<div class=\"api-row\"><button class=\"api-toggle "+(isOn?"on":"off")+"\" type=\"button\" onclick=\"onToggleExchange('"+escapeHtml(ex.name)+"')\">"+(isOn?"● ON":"○ OFF")+"</button><button class=\"api-save\" type=\"button\" onclick=\"onSaveApiExchange('"+escapeHtml(ex.name)+"')\" style=\"flex:1\">SIMPAN API</button></div>"+apiStatusHtml+apiNoteHtml+"</div>"+slotsHtml+"</div>";
+  }).join("");
+
+  restoreApiDraftToDOM(); restoreBlunderOpen();
+  if(isApiFocused&&focusedId){const el=document.getElementById(focusedId);if(el)el.focus()}
+
+  syncSpiderData(data);
+  renderRewardBox(data);
+  updateCandleSeries(data);
+  drawCandleChart();
+  updatePnlSeries(data,exchanges);
+  drawPnlChart();
+  renderHistoryTable(data);
+  renderLogsSafe(document.getElementById("logStream"),data.logs);
+}
+
+function markFetchFailed(opts){
+  const isUnauthorized=opts&&opts.isUnauthorized;
+  backendReachable=false;
+  tokenUnauthorized=Boolean(isUnauthorized);
+  if(!tokenUnauthorized)failedFetchesStreak+=1;
+  renderState(currentState);
+}
+
+async function fetchState(){
+  if(isFetching)return;
+  isFetching=true;btnRefresh.disabled=true;btnRefresh.textContent="MEMBACA /api/state...";
+  try{
+    const headers={};
+    if(apiToken)headers["x-api-token"]=apiToken;
+    const res=await fetch(serverBase+"/api/state",{cache:"no-store",headers:headers});
+    if(res.status===401){lastFetchError="401 Unauthorized";markFetchFailed({isUnauthorized:true});return}
+    if(!res.ok){lastFetchError="HTTP "+res.status;markFetchFailed();return}
+    const data=await res.json();
+    if(data&&data.ok!==false){
+      backendReachable=true;tokenUnauthorized=false;failedFetchesStreak=0;lastFetchError="";
+      currentState=Object.assign({},currentState,data,{mode:"LIVE",serverTime:data.serverTime||Date.now()});
+      renderState(currentState);
+    }else{
+      lastFetchError="Respons ok:false";markFetchFailed();
+    }
+  }catch(e){
+    lastFetchError="Koneksi gagal: "+(e&&e.message?e.message:String(e));
+    markFetchFailed();
+  }finally{
+    isFetching=false;btnRefresh.disabled=false;btnRefresh.textContent="PERBARUI LANGSUNG";
+  }
+}
+
+btnRefresh.addEventListener("click",function(){unlockAudio();fetchState()});
+
+renderCaDrawer();
+renderDevDrawer();
+renderState(currentState);
+syncTradingUI(EMPTY_STATE.trading,true);
+setInterval(function(){if(document.visibilityState!=="hidden")drawSpiderWeb()},33);
+setInterval(function(){if(document.visibilityState!=="hidden")fetchState()},10000);
+fetchState();
+})();
+</script>
+</body>
+</html>
