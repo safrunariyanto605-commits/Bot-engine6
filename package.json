@@ -1,0 +1,15 @@
+{
+  "name": "bot-sniper-6-live",
+  "version": "2.0.0",
+  "description": "BOT SNIPER 6 - Spot Sniper Brain & Terminal Dashboard (LIVE V2)",
+  "main": "robot.js",
+  "scripts": {
+    "start": "node robot.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
