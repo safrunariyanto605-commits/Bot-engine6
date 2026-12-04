@@ -1,0 +1,10 @@
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Rahasia & konfigurasi lokal VPS
+.env
+data/config.json
+data/runtime-state.json
+data/*.tmp
